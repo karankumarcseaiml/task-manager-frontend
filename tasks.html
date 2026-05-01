@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks - Team Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="dashboard.html" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        Task<span>Manager</span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="dashboard.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="projects.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            </svg>
+            Projects
+          </a>
+        </li>
+        <li>
+          <a href="tasks.html" class="active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            Tasks
+          </a>
+        </li>
+      </ul>
+
+      <div class="user-profile">
+        <div class="avatar">JD</div>
+        <div>
+          <div style="font-weight: 600;">Karan Kumar</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Admin</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="header">
+        <div>
+          <h1 style="font-size: 2rem; margin-bottom: 0.2rem;">Board View</h1>
+          <p style="color: var(--text-muted);">Website Revamp Project</p>
+        </div>
+        <a href="#new" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Task
+        </a>
+      </header>
+
+      <div class="board">
+        <!-- TO DO Column -->
+        <div class="column">
+          <div class="column-header">
+            <span style="color: var(--text-muted);">TO DO</span>
+            <span class="badge">2</span>
+          </div>
+
+          <div class="task-card">
+            <div class="task-title">Design User Auth Flow</div>
+            <div style="color: var(--text-muted); font-size: 0.85rem;">Create wireframes for login and signup.</div>
+            <div class="task-meta">
+              <span class="priority-high">High Priority</span>
+              <span>Oct 24</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-title">Fix Database Migration</div>
+            <div style="color: var(--text-muted); font-size: 0.85rem;">Resolve conflicts in V2 schema.</div>
+            <div class="task-meta">
+              <span class="priority-med">Medium Priority</span>
+              <span>Oct 26</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- IN PROGRESS Column -->
+        <div class="column">
+          <div class="column-header">
+            <span style="color: var(--warning);">IN PROGRESS</span>
+            <span class="badge">1</span>
+          </div>
+
+          <div class="task-card">
+            <div class="task-title">Setup Spring Boot</div>
+            <div style="color: var(--text-muted); font-size: 0.85rem;">Initialize project and configure JWT.</div>
+            <div class="task-meta">
+              <span class="priority-high">High Priority</span>
+              <span style="color: var(--danger);">Overdue</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DONE Column -->
+        <div class="column">
+          <div class="column-header">
+            <span style="color: var(--success);">DONE</span>
+            <span class="badge">1</span>
+          </div>
+
+          <div class="task-card">
+            <div class="task-title">Initial Project Scoping</div>
+            <div style="color: var(--text-muted); font-size: 0.85rem;">Define MVP features and tech stack.</div>
+            <div class="task-meta">
+              <span class="priority-low">Low Priority</span>
+              <span>Oct 10</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Create Task Modal -->
+    <div id="new" class="modal-overlay">
+      <div class="modal-content">
+        <a href="#" class="modal-close">&times;</a>
+        <h2 style="margin-bottom: 1.5rem;">Create New Task</h2>
+        <form action="#" method="GET">
+          <div class="form-group">
+            <label>Task Title</label>
+            <input type="text" placeholder="What needs to be done?" required>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea rows="3" placeholder="Add more details..."></textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label>Due Date</label>
+              <input type="date" required>
+            </div>
+            <div class="form-group">
+              <label>Priority</label>
+              <select>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HIGH">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Assign To</label>
+            <select>
+              <option value="1">Karan Kumar</option>
+              <option value="2">Nishant Sharma</option>
+              <option value="3">Vardaan Verma</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+  <script src="app.js?v=9"></script>
+</body>
+
+</html>
